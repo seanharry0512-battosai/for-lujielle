@@ -33,12 +33,15 @@ const siteConfig = {
   ],
 
   song: {
-    title: "Your Song Title",
-    artist: "Artist Name",
+    title: "Statue",
+    artist: "Lil Eddie",
     artwork: asset("/images/album.jpg"),
-    audioFile: asset("/audio/song.mp3"), // use "" if you have no file yet
+    audioFile: asset("/audio/song.mp3"),
     explanation:
-      "I chose this song because it reminds me of you. Replace this with your own reason.",
+      `I chose this song because it reminds me of how I see you. One of the first things that comes to mind whenever I think of you is how beautiful you are. Not just because of how you look, but because there's something about you that naturally catches my attention. Sometimes, I honestly find myself admiring you without even realizing it.
+
+I guess that's one of the reasons this song makes me think of you. It captures that feeling of being amazed by someone's beauty, and that's exactly how I see you. So whenever you listen to this song, I hope you remember that someone genuinely admires you more than words can explain.
+`,
   },
 
   letter: {
