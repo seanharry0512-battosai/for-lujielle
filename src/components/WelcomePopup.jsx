@@ -1,0 +1,42 @@
+import { useState } from "react";
+import SafeImage from "./SafeImage";
+import siteConfig from "../config/siteConfig";
+
+export default function WelcomePopup({ onOpen }) {
+  const [leaving, setLeaving] = useState(false);
+  const { name, welcome } = siteConfig;
+
+  function handleOpen() {
+    setLeaving(true);
+    // wait for the exit animation (see .popup.leaving in index.css), then go to the homepage
+    setTimeout(onOpen, 600);
+  }
+
+  return (
+    <div className="center-screen">
+      <section className={`popup ${leaving ? "leaving" : ""}`} aria-labelledby="welcome-title">
+        <div className="titlebar">
+          <span className="dots"><i /><i /><i /></span>
+          <span className="titlebar-text">birthday.exe</span>
+        </div>
+
+        <div className="popup-body">
+          <figure className="polaroid welcome-photo">
+            <SafeImage src={welcome.picture} alt={name} />
+          </figure>
+
+          <p className="mono small">&gt; a little something for you…</p>
+          <h1 id="welcome-title" className="display">
+            Happy Birthday,
+            <span className="name">{name}!</span>
+          </h1>
+          <p className="greeting">{welcome.greeting}</p>
+
+          <button className="btn" onClick={handleOpen}>
+            {welcome.buttonLabel}
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+}
