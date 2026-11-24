@@ -21,16 +21,16 @@ const siteConfig = {
   },
 
   flower: {
-    name: "Red Roses",
+    name: "di ko pa alam",
     image: asset("/images/flower.jpg"),
     message:
-      "Just like these roses, you make my life brighter, softer, and more beautiful.",
+      "di ko pa alam",
   },
 
   gallery: [
-    { src: asset("/images/photo1.jpg"), caption: "You, laughing" },
-    { src: asset("/images/photo2.jpg"), caption: "Golden hour" },
-    { src: asset("/images/photo3.jpg"), caption: "My favorite day" },
+    { src: asset("/images/photo1.jpg"), caption: "haha" },
+    { src: asset("/images/photo2.jpg"), caption: "haha" },
+    { src: asset("/images/photo3.jpg"), caption: "haha" },
   ],
 
   song: {
@@ -51,11 +51,11 @@ const siteConfig = {
     title: "Happy Birthday, Lujielle",
     paragraphs: [
       "Dear Lujielle,",
-      "Write your real message here. Say what you admire about her, a memory you share, and what you wish for her this year.",
-      "Each paragraph in this list appears one after another.",
+      "working on it",
+    
     ],
-    closing: "Happy birthday. With all my heart,",
-    signature: "Your name",
+    closing: "Happy birthday.",
+    signature: "Harry",
   },
 };
 
