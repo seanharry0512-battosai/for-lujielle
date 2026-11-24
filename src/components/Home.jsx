@@ -4,10 +4,10 @@ import siteConfig from "../config/siteConfig";
 
 // The "screen" value is what App.jsx uses to decide which page to show.
 const CARDS = [
+  { screen: "gallery", icon: Camera, title: "Your Little Gallery", description: "Some of my favorite pictures." },
+  { screen: "song", icon: Music, title: "Song for You", description: "A song that reminds me of you." },
   { screen: "flower", icon: Flower2, title: "A Flower for You", description: "A special flower, just for you." },
-  { screen: "gallery", icon: Camera, title: "Our Little Gallery", description: "Some of my favorite pictures." },
-  { screen: "song", icon: Music, title: "Our Song", description: "A song that reminds me of you." },
-  { screen: "letter", icon: Mail, title: "A Message for You", description: "A letter, with all my heart." },
+  { screen: "letter", icon: Mail, title: "A Birthday Letter", description: "A letter, with all my heart." },
 ];
 
 export default function Home({ onNavigate }) {
@@ -18,7 +18,7 @@ export default function Home({ onNavigate }) {
           <p className="mono small">&gt; welcome back ♡</p>
           <h1 className="display">
             Happy Birthday,
-            <span className="name">{siteConfig.name}!</span>
+            <span className="name">{siteConfig.name.toUpperCase()}!</span>
           </h1>
           <p className="greeting">{siteConfig.home.subtitle}</p>
         </header>
@@ -35,6 +35,8 @@ export default function Home({ onNavigate }) {
             />
           ))}
         </nav>
+
+        <footer className="home-footer">{siteConfig.home.footer}</footer>
       </main>
     </div>
   );

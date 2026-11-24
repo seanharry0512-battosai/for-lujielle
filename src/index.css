@@ -463,3 +463,19 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .envelope, .env-seal, .letter-paper, .letter-title, .letter-line, .letter-back { animation: none; }
 }
+
+/* ===== CONTENT UPDATE 1: readable text for welcome, home and song (paste at the very bottom) ===== */
+.greeting { max-width: 40ch; line-height: 1.7; }
+
+.home-footer {
+  margin: 30px auto 0; max-width: 42ch; text-align: center;
+  font-family: var(--mono); font-size: 0.8rem; line-height: 1.6; color: var(--text-2);
+}
+
+.song-heading { font-size: clamp(1.5rem, 6.5vw, 2.1rem); letter-spacing: 0.06em; margin-bottom: 18px; }
+.song-title { font-size: clamp(1.25rem, 5vw, 1.6rem); }
+.song-intro { max-width: 36ch; margin: 0 auto 16px; color: var(--text-2); font-size: 0.95rem; line-height: 1.7; }
+
+.song-note { max-width: 40ch; }
+.song-why { margin: 0 0 12px; font-family: var(--sans); font-weight: 400; font-size: 1rem; line-height: 1.75; color: var(--text); }
+.song-why:last-child { margin-bottom: 0; }
