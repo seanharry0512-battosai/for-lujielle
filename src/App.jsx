@@ -5,12 +5,7 @@ import Home from "./components/Home";
 import FlowerScreen from "./components/FlowerScreen";
 import GalleryScreen from "./components/GalleryScreen";
 import SongScreen from "./components/SongScreen";
-import ComingSoon from "./components/ComingSoon";
-
-// Titles for screens that are still placeholders. Each one is removed when its section is built.
-const TITLES = {
-  letter: "A Message for You",
-};
+import LetterScreen from "./components/LetterScreen";
 
 export default function App() {
   const [screen, setScreen] = useState("welcome");
@@ -24,7 +19,7 @@ export default function App() {
       {screen === "flower" && <FlowerScreen onBack={goHome} />}
       {screen === "gallery" && <GalleryScreen onBack={goHome} />}
       {screen === "song" && <SongScreen onBack={goHome} />}
-      {TITLES[screen] && <ComingSoon title={TITLES[screen]} onBack={goHome} />}
+      {screen === "letter" && <LetterScreen onBack={goHome} />}
     </>
   );
 }
