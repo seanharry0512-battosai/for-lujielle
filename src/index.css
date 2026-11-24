@@ -154,7 +154,8 @@ button { font: inherit; }
 @media (max-width: 360px) { .card-grid { grid-template-columns: 1fr; } }
 @media (min-width: 640px) { .nav-card { min-height: 200px; } .nav-title { font-size: 1.2rem; } .nav-desc { font-size: 0.9rem; } }
 @media (prefers-reduced-motion: reduce) { .nav-card { animation: none; } }
-/* ===== SECTION 3: flower screen (paste at the very bottom of index.css) ===== */
+
+/* ===== SECTION 3: flower screen ===== */
 .flower-window { width: min(460px, 100%); }
 
 .flower-frame {
