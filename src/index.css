@@ -180,3 +180,81 @@ button { font: inherit; }
 .flower-message { font-family: var(--serif); font-size: 1.05rem; max-width: 30ch; margin-bottom: 4px; }
 
 @media (prefers-reduced-motion: reduce) { .sparkle { animation: none; } }
+
+/* ===== SECTION 4: photo gallery (paste at the very bottom of index.css) ===== */
+.gallery-window { width: min(720px, 100%); }
+
+.gallery-grid {
+  list-style: none; margin: 0 0 8px; padding: 10px 4px 6px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 18px;
+}
+.gallery-grid li { width: calc(50% - 9px); animation: photoIn 0.5s ease-out both; }
+@keyframes photoIn { from { opacity: 0; transform: translateY(16px); } }
+
+.photo-card {
+  position: relative; display: block; width: 100%;
+  background: #f7ecef; color: var(--maroon);
+  border: 0; padding: 8px 8px 10px; cursor: pointer; text-align: center;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.photo-card:hover, .photo-card:focus-visible {
+  z-index: 1; transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6), 0 0 20px rgba(217, 137, 165, 0.35);
+}
+.photo-card img, .photo-card .img-fallback { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.photo-caption {
+  display: block; margin-top: 8px;
+  font-family: var(--hand); font-weight: 700; font-size: 1.25rem; line-height: 1.1;
+}
+
+/* lightbox (big photo view) */
+.lightbox {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center; padding: 20px 16px;
+  background: rgba(16, 11, 14, 0.88); backdrop-filter: blur(4px);
+  cursor: zoom-out; animation: lbFade 0.25s ease-out both;
+}
+.lightbox.closing { animation: lbFadeOut 0.25s ease-in forwards; }
+@keyframes lbFade { from { opacity: 0; } }
+@keyframes lbFadeOut { to { opacity: 0; } }
+
+.lightbox-card {
+  margin: 0; width: min(440px, 100%);
+  background: #f7ecef; padding: 12px 12px 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); cursor: default;
+  animation: lbPop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.lightbox.closing .lightbox-card { animation: lbPopOut 0.25s ease-in forwards; }
+@keyframes lbPop {
+  from { opacity: 0; transform: scale(0.8) rotate(-6deg); }
+  to { opacity: 1; transform: scale(1) rotate(-1.5deg); }
+}
+@keyframes lbPopOut {
+  from { opacity: 1; transform: scale(1) rotate(-1.5deg); }
+  to { opacity: 0; transform: scale(0.85) rotate(4deg); }
+}
+
+.lightbox-photo { width: 100%; height: auto; max-height: 62vh; object-fit: contain; display: block; }
+.lightbox-card .img-fallback { aspect-ratio: 1; }
+.lightbox-caption {
+  margin-top: 12px; text-align: center; color: var(--maroon);
+  font-family: var(--hand); font-weight: 700; font-size: 1.7rem; line-height: 1.1;
+}
+
+.lightbox-close {
+  position: absolute; top: 14px; right: 14px; width: 48px; height: 48px;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--pink); color: var(--bg);
+  border: 2px solid var(--text); border-radius: 6px; box-shadow: 3px 3px 0 var(--burgundy);
+}
+
+@media (min-width: 640px) {
+  .gallery-grid li { width: calc(33.333% - 12px); }
+  .photo-caption { font-size: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-grid li, .lightbox, .lightbox-card { animation: none; }
+  .photo-card { transition: none; }
+}
