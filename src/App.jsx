@@ -4,11 +4,11 @@ import WelcomePopup from "./components/WelcomePopup";
 import Home from "./components/Home";
 import FlowerScreen from "./components/FlowerScreen";
 import GalleryScreen from "./components/GalleryScreen";
+import SongScreen from "./components/SongScreen";
 import ComingSoon from "./components/ComingSoon";
 
 // Titles for screens that are still placeholders. Each one is removed when its section is built.
 const TITLES = {
-  song: "Our Song",
   letter: "A Message for You",
 };
 
@@ -23,6 +23,7 @@ export default function App() {
       {screen === "home" && <Home onNavigate={setScreen} />}
       {screen === "flower" && <FlowerScreen onBack={goHome} />}
       {screen === "gallery" && <GalleryScreen onBack={goHome} />}
+      {screen === "song" && <SongScreen onBack={goHome} />}
       {TITLES[screen] && <ComingSoon title={TITLES[screen]} onBack={goHome} />}
     </>
   );

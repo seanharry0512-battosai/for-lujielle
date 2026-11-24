@@ -258,3 +258,84 @@ button { font: inherit; }
   .gallery-grid li, .lightbox, .lightbox-card { animation: none; }
   .photo-card { transition: none; }
 }
+/* ===== SECTION 5: song screen (paste at the very bottom of index.css) ===== */
+
+/* small polish: centers the icon inside every pink image placeholder */
+.img-fallback { align-content: center; }
+
+.song-window { width: min(460px, 100%); }
+
+.song-art-frame {
+  width: min(220px, 70%); margin: 0 auto 18px; padding: 8px;
+  background: var(--maroon); border: 2px solid var(--pink); border-radius: 8px;
+  box-shadow: 5px 5px 0 var(--burgundy);
+}
+.song-art-frame .song-art { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 4px; }
+
+.song-title { font-size: clamp(1.4rem, 6vw, 2rem); margin-bottom: 4px; }
+.song-artist { margin: 0 0 18px; font-size: 0.95rem; }
+
+/* audio player */
+.player { margin: 0 auto 22px; width: min(340px, 100%); }
+.player-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 12px; }
+
+.player-btn {
+  display: grid; place-items: center; width: 60px; height: 60px; cursor: pointer;
+  background: var(--pink); color: var(--bg);
+  border: 2px solid var(--text); border-radius: 50%;
+  box-shadow: 4px 4px 0 var(--burgundy);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.player-btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--burgundy); }
+.player-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--burgundy); }
+.player-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* four little equalizer bars that only move while the song plays */
+.eq { display: flex; align-items: flex-end; gap: 4px; height: 28px; }
+.eq i {
+  display: block; width: 5px; height: 26px; background: var(--pink); border-radius: 2px;
+  transform: scaleY(0.25); transform-origin: bottom;
+}
+.is-playing .eq i { animation: eqBounce 0.9s ease-in-out infinite; }
+.is-playing .eq i:nth-child(2) { animation-delay: 0.2s; }
+.is-playing .eq i:nth-child(3) { animation-delay: 0.4s; }
+.is-playing .eq i:nth-child(4) { animation-delay: 0.1s; }
+@keyframes eqBounce { 50% { transform: scaleY(1); } }
+
+/* progress bar (the filled part follows --pct, set by AudioPlayer.jsx) */
+.player-range {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 24px; margin: 0; background: transparent; cursor: pointer;
+}
+.player-range:disabled { cursor: not-allowed; opacity: 0.5; }
+.player-range::-webkit-slider-runnable-track {
+  height: 8px; border-radius: 4px;
+  background: linear-gradient(to right, var(--pink) var(--pct, 0%), var(--burgundy) var(--pct, 0%));
+}
+.player-range::-moz-range-track { height: 8px; border-radius: 4px; background: var(--burgundy); }
+.player-range::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--pink); }
+.player-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+  width: 22px; height: 22px; margin-top: -7px; border-radius: 50%;
+  background: var(--text); border: 3px solid var(--pink);
+}
+.player-range::-moz-range-thumb {
+  box-sizing: border-box; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--text); border: 3px solid var(--pink);
+}
+
+.player-times { display: flex; justify-content: space-between; margin-top: 2px; font-size: 0.8rem; color: var(--text-2); }
+.player-note { margin: 12px 0 0; text-align: center; }
+
+/* handwritten "why this song" card */
+.song-note {
+  margin: 0 auto 6px; max-width: 34ch; padding: 14px 16px; text-align: left;
+  border: 2px dashed var(--burgundy); border-radius: 8px; background: rgba(74, 16, 37, 0.35);
+}
+.song-note .small { margin-bottom: 6px; }
+.song-why { margin: 0; font-family: var(--hand); font-weight: 500; font-size: 1.35rem; line-height: 1.3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-playing .eq i { animation: none; transform: scaleY(0.6); }
+  .player-btn { transition: none; }
+}
