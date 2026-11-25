@@ -7,6 +7,16 @@ const asset = (path) => (path ? import.meta.env.BASE_URL + path.replace(/^\//, "
 
 const siteConfig = {
   name: "Lujielle",
+    // ===== LOGIN: change the name and password here, and only here =====
+  login: {
+    name: "lujielle", // case-sensitive
+    password: "prettyluj@20th", // case-sensitive
+    title: "Unlock Your Surprise",
+    subtitle: "Type your name and password to open it.",
+    buttonLabel: "Unlock ♡",
+    errorMessage: "Oops! That's not quite right. Try again! ♡",
+  },
+  // ===================================================================
 
   welcome: {
     picture: asset("/images/her-photo.jpg"),

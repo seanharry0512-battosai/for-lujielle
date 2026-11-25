@@ -498,3 +498,42 @@ button { font: inherit; }
 .flower-frame .bouquet { width: 100%; height: auto; display: block; transform-origin: 50% 50%; animation: sway 9s ease-in-out infinite; }
 @keyframes sway { 50% { transform: rotate(2deg) scale(1.02); } }
 @media (prefers-reduced-motion: reduce) { .flower-frame .bouquet { animation: none; } }
+
+
+/* ===== LOGIN SCREEN ===== */
+.login-window { width: min(400px, 100%); }
+.login-title { font-size: clamp(1.5rem, 6.5vw, 2rem); }
+
+.login-form { display: flex; flex-direction: column; gap: 16px; text-align: left; margin-top: 4px; }
+.field label { display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 0.8rem; color: var(--pink); }
+.field input {
+  width: 100%; min-height: 48px; padding: 10px 12px;
+  background: rgba(74, 16, 37, 0.45); color: var(--text);
+  border: 2px solid var(--burgundy); border-radius: 6px;
+  font-family: var(--mono); font-size: 1rem;
+}
+.field input:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 3px rgba(217, 137, 165, 0.25); }
+
+.pass-wrap { position: relative; }
+.pass-wrap input { padding-right: 50px; }
+.pass-toggle {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 42px; height: 42px;
+  background: none; border: 0; color: var(--pink); cursor: pointer;
+}
+
+.login-error {
+  margin: 0; padding: 10px 12px; text-align: center;
+  border: 2px dashed var(--pink); border-radius: 8px;
+  background: rgba(112, 29, 58, 0.5); color: var(--text); font-size: 0.95rem;
+}
+.login-submit { width: 100%; }
+
+.popup-body.shake { animation: loginShake 0.45s ease-in-out; }
+@keyframes loginShake {
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(9px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) { .popup-body.shake { animation: none; } }
