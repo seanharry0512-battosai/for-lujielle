@@ -18,7 +18,8 @@ function withDelays(lines) {
 }
 
 // Reads everything from siteConfig.letter: title, paragraphs, closing and signature.
-export default function LetterScreen({ onBack }) {
+// onNext is optional: when App.jsx passes it, a "Continue" button appears after the letter.
+export default function LetterScreen({ onBack, onNext }) {
   const { title, paragraphs, closing, signature } = siteConfig.letter;
   const [stage, setStage] = useState("closed"); // "closed" -> "opening" -> "open"
   const paperRef = useRef(null);
@@ -75,8 +76,13 @@ export default function LetterScreen({ onBack }) {
             ))}
           </article>
 
-          <div className="letter-back" style={{ animationDelay: `${backDelay}s` }}>
+          <div className="letter-back letter-actions" style={{ animationDelay: `${backDelay}s` }}>
             <BackButton onClick={onBack} />
+            {onNext && (
+              <button type="button" className="btn" onClick={onNext}>
+                Continue ♡
+              </button>
+            )}
           </div>
         </div>
       </div>

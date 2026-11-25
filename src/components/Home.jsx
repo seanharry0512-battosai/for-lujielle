@@ -1,5 +1,7 @@
 import { Flower2, Camera, Music, Mail } from "lucide-react";
 import NavCard from "./NavCard";
+import BackButton from "./BackButton";
+import HiddenSurprise from "./HiddenSurprise";
 import siteConfig from "../config/siteConfig";
 
 // The "screen" value is what App.jsx uses to decide which page to show.
@@ -10,7 +12,7 @@ const CARDS = [
   { screen: "letter", icon: Mail, title: "A Birthday Letter", description: "A few words I wanted you to hear." },
 ];
 
-export default function Home({ onNavigate }) {
+export default function Home({ onNavigate, onBack }) {
   return (
     <div className="center-screen">
       <main className="home">
@@ -37,6 +39,9 @@ export default function Home({ onNavigate }) {
         </nav>
 
         <footer className="home-footer">{siteConfig.home.footer}</footer>
+
+        <BackButton onClick={onBack} />
+        <HiddenSurprise />
       </main>
     </div>
   );

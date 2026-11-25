@@ -1,15 +1,21 @@
 import { useState } from "react";
 import SafeImage from "./SafeImage";
+import BackButton from "./BackButton";
 import siteConfig from "../config/siteConfig";
 
-export default function WelcomePopup({ onOpen }) {
+export default function WelcomePopup({ onOpen, onBack }) {
   const [leaving, setLeaving] = useState(false);
   const { name, welcome } = siteConfig;
 
   function handleOpen() {
+    if (leaving) return;
     setLeaving(true);
     // wait for the exit animation (see .popup.leaving in index.css), then go to the homepage
     setTimeout(onOpen, 600);
+  }
+
+  function handleBack() {
+    if (!leaving) onBack();
   }
 
   return (
@@ -35,6 +41,10 @@ export default function WelcomePopup({ onOpen }) {
           <button className="btn" onClick={handleOpen}>
             {welcome.buttonLabel}
           </button>
+
+          <div>
+            <BackButton onClick={handleBack} />
+          </div>
         </div>
       </section>
     </div>

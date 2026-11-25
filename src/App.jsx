@@ -7,21 +7,35 @@ import FlowerScreen from "./components/FlowerScreen";
 import GalleryScreen from "./components/GalleryScreen";
 import SongScreen from "./components/SongScreen";
 import LetterScreen from "./components/LetterScreen";
+import ClosingScreen from "./components/ClosingScreen";
 
 export default function App() {
-  const [screen, setScreen] = useState("login");
-  const goHome = () => setScreen("home");
+  // "trail" remembers every screen she has opened, in order. The last one is the current screen.
+  const [trail, setTrail] = useState(["login"]);
+  const screen = trail[trail.length - 1];
+
+  // Open a screen and remember where she came from (ignores a double tap on the same screen).
+  const navigate = (to) => setTrail((t) => (t[t.length - 1] === to ? t : [...t, to]));
+  // Go back to the screen she was on just before this one.
+  const goBack = () => setTrail((t) => (t.length > 1 ? t.slice(0, -1) : t));
+  // Jump straight to the homepage (used by the closing screen's "Back to Home").
+  const goHome = () =>
+    setTrail((t) => {
+      const i = t.lastIndexOf("home");
+      return i >= 0 ? t.slice(0, i + 1) : [...t, "home"];
+    });
 
   return (
     <>
       <FloatingParticles />
-      {screen === "welcome" && <WelcomePopup onOpen={goHome} />}
-      {screen === "login" && <LoginScreen onUnlock={() => setScreen("welcome")} />}
-      {screen === "home" && <Home onNavigate={setScreen} />}
-      {screen === "flower" && <FlowerScreen onBack={goHome} />}
-      {screen === "gallery" && <GalleryScreen onBack={goHome} />}
-      {screen === "song" && <SongScreen onBack={goHome} />}
-      {screen === "letter" && <LetterScreen onBack={goHome} />}
+      {screen === "login" && <LoginScreen onUnlock={() => navigate("welcome")} />}
+      {screen === "welcome" && <WelcomePopup onOpen={() => navigate("home")} onBack={goBack} />}
+      {screen === "home" && <Home onNavigate={navigate} onBack={goBack} />}
+      {screen === "flower" && <FlowerScreen onBack={goBack} />}
+      {screen === "gallery" && <GalleryScreen onBack={goBack} />}
+      {screen === "song" && <SongScreen onBack={goBack} />}
+      {screen === "letter" && <LetterScreen onBack={goBack} onNext={() => navigate("closing")} />}
+      {screen === "closing" && <ClosingScreen onBack={goBack} onHome={goHome} />}
     </>
   );
 }

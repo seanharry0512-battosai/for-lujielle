@@ -1,10 +1,10 @@
 import { ArrowLeft } from "lucide-react";
 
-// Used on every inner screen (flower, gallery, song, letter).
-export default function BackButton({ onClick }) {
+// One back button used on every screen. The label defaults to "Back".
+export default function BackButton({ onClick, label = "Back" }) {
   return (
-    <button className="btn btn-back" onClick={onClick}>
-      <ArrowLeft size={18} /> Back to Home
+    <button type="button" className="btn btn-back" onClick={onClick}>
+      <ArrowLeft size={18} aria-hidden="true" /> {label}
     </button>
   );
 }

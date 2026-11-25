@@ -16,6 +16,18 @@ const siteConfig = {
     buttonLabel: "Unlock ♡",
     errorMessage: "Oops! That's not quite right. Try again! ♡",
   },
+    secret: {
+    heading: "You found me! ♡",
+    message:
+      "If you found this little surprise, then here's another reminder that you're someone worth appreciating. I'm genuinely glad I got the chance to know you, and I hope you never forget how wonderful you are. Keep being you, Lujielle. ♡",
+    footer: "A little message hidden just for you.",
+  },
+
+  closing: {
+    heading: "That's all for you, Lujielle. ♡",
+    message:
+      "I may not have been able to give you everything in person, but I hope this little corner of the internet reminds you how special your day is. Happy Birthday once again, Lujielle. ♡",
+  },
   // ===================================================================
 
   welcome: {
