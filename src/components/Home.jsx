@@ -7,7 +7,7 @@ const CARDS = [
   { screen: "gallery", icon: Camera, title: "Your Little Gallery", description: "Some of my favorite pictures." },
   { screen: "song", icon: Music, title: "Song for You", description: "A song that reminds me of you." },
   { screen: "flower", icon: Flower2, title: "A Flower for You", description: "A special flower, just for you." },
-  { screen: "letter", icon: Mail, title: "A Birthday Letter", description: "A letter, with all my heart." },
+  { screen: "letter", icon: Mail, title: "A Birthday Letter", description: "A few words I wanted you to hear." },
 ];
 
 export default function Home({ onNavigate }) {
