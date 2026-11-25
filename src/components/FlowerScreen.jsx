@@ -1,11 +1,11 @@
 import { Heart } from "lucide-react";
-import SafeImage from "./SafeImage";
+import Bouquet from "./Bouquet";
 import BackButton from "./BackButton";
 import siteConfig from "../config/siteConfig";
 
-// Reads everything from siteConfig.flower: name, image and message.
+// Reads the name and message from siteConfig.flower. The bouquet is drawn in Bouquet.jsx.
 export default function FlowerScreen({ onBack }) {
-  const { name, image, message } = siteConfig.flower;
+  const { name, message } = siteConfig.flower;
 
   return (
     <div className="center-screen">
@@ -17,7 +17,7 @@ export default function FlowerScreen({ onBack }) {
 
         <div className="popup-body">
           <div className="flower-frame">
-            <SafeImage src={image} alt={name} className="flower-photo" />
+            <Bouquet />
             <span className="sparkle s1" aria-hidden="true">✦</span>
             <span className="sparkle s2" aria-hidden="true">♡</span>
             <span className="sparkle s3" aria-hidden="true">✧</span>

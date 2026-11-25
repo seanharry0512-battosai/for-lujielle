@@ -20,11 +20,11 @@ const siteConfig = {
     footer: "Made with a little bit of code and a lot of thought, just for you.",
   },
 
-  flower: {
-    name: "di ko pa alam",
+    flower: {
+    name: "White Roses & Pink Tulips",
     image: asset("/images/flower.jpg"),
     message:
-      "di ko pa alam",
+      "I may not be able to hand you a bouquet today, but I still wanted you to receive flowers on your special day. So here's a little digital bouquet, chosen with you in mind. I hope it brings even a small smile to your face, just like the thought of you does to mine. ",
   },
 
    gallery: {

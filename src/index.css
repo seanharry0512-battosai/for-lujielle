@@ -492,3 +492,9 @@ button { font: inherit; }
 .photo-caption { font-family: var(--sans); font-weight: 600; font-size: 0.9rem; line-height: 1.35; }
 .lightbox-caption { font-family: var(--sans); font-weight: 600; font-size: 1.05rem; line-height: 1.5; }
 @media (min-width: 640px) { .photo-caption { font-size: 0.95rem; } }
+
+
+/* ===== Bouquet ===== */
+.flower-frame .bouquet { width: 100%; height: auto; display: block; transform-origin: 50% 50%; animation: sway 9s ease-in-out infinite; }
+@keyframes sway { 50% { transform: rotate(2deg) scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .flower-frame .bouquet { animation: none; } }
