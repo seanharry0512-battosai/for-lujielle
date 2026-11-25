@@ -27,11 +27,21 @@ const siteConfig = {
       "di ko pa alam",
   },
 
-  gallery: [
-    { src: asset("/images/photo1.jpg"), caption: "haha" },
-    { src: asset("/images/photo2.jpg"), caption: "haha" },
-    { src: asset("/images/photo3.jpg"), caption: "haha" },
-  ],
+   gallery: {
+    title: "YOUR LITTLE GALLERY",
+    intro:
+      "A little collection of my favorite pictures of you. Each one has something that makes me smile, and I just wanted to keep these moments in one place. I hope you don't mind me sharing a few of the pictures I find lovely.",
+    closing:
+      "And that's a little collection of the pictures I love seeing. I hope you never forget how lovely you are, both in these pictures and beyond them. Keep being you, Lujielle.",
+    // One line per photo: the file in public/images/ and its caption (use "" for no caption).
+    photos: [
+      { src: asset("/images/photo1.jpg"), caption: "Tita Vibes" },
+       { src: asset("/images/photo2.jpg"), caption: "" },
+      { src: asset("/images/photo3.jpg"), caption: "" },
+      { src: asset("/images/photo4.jpg"), caption: "" },
+      { src: asset("/images/photo5.jpg"), caption: "" },
+    ],
+  },
 
   song: {
     title: "Statue",
