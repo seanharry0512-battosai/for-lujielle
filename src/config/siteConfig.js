@@ -57,8 +57,8 @@ const siteConfig = {
       "And that's a little collection of the pictures I love seeing. I hope you never forget how lovely you are, both in these pictures and beyond them. Keep being you, Lujielle.",
     // One line per photo: the file in public/images/ and its caption (use "" for no caption).
     photos: [
-      { src: asset("/images/photo1.jpg"), caption: "Tita Vibes" },
-       { src: asset("/images/photo2.jpg"), caption: " Cute" },
+      { src: asset("/images/photo1.jpg"), caption: "" },
+       { src: asset("/images/photo2.jpg"), caption: "" },
       { src: asset("/images/photo3.jpg"), caption: "" },
       { src: asset("/images/photo4.jpg"), caption: "" },
       { src: asset("/images/photo5.jpg"), caption: "" },
