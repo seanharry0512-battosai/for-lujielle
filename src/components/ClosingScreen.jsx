@@ -1,5 +1,5 @@
 import BackButton from "./BackButton";
-import Bouquet from "./Bouquet";
+import RedRoseBouquet from "./RedRoseBouquet";
 import siteConfig from "../config/siteConfig";
 
 // The last screen. onBack returns to the letter, onHome jumps to the homepage.
@@ -16,7 +16,7 @@ export default function ClosingScreen({ onBack, onHome }) {
 
         <div className="popup-body closing-body">
           <div className="closing-bouquet">
-            <Bouquet />
+            <RedRoseBouquet />
           </div>
           <h1 id="closing-title" className="display closing-heading">{heading}</h1>
           <p className="closing-message">{message}</p>

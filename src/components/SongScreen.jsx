@@ -3,7 +3,7 @@ import BackButton from "./BackButton";
 import SongCard from "./SongCard";
 import siteConfig from "../config/siteConfig";
 
-// A small playlist. activeId remembers which song is playing, so only one plays at a time.
+// Three songs side by side. activeId remembers which song is playing, so only one plays at a time.
 export default function SongScreen({ onBack }) {
   const { heading, intro, tracks } = siteConfig.songs;
   const [activeId, setActiveId] = useState(null);

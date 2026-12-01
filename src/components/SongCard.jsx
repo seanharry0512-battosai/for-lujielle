@@ -10,8 +10,8 @@ function formatTime(seconds) {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
-// One song, laid out like the original single-song screen:
-// artwork, title, artist, (optional intro line), player, then the "why this song" note below.
+// One song, laid out horizontally at the top:
+// artwork on the left, title / artist / caption on the right, then the player and the "why this song" note below.
 // activeId is the song that is currently playing. When it isn't this song, this one pauses.
 export default function SongCard({ track, index, activeId, onPlay }) {
   const audioRef = useRef(null);
@@ -55,15 +55,18 @@ export default function SongCard({ track, index, activeId, onPlay }) {
 
   const percent = duration > 0 ? (current / duration) * 100 : 0;
 
-  return (
+     return (
     <article className="song-card" style={{ animationDelay: `${150 + index * 150}ms` }}>
-      <div className="song-art-frame">
-        <SafeImage src={track.artwork} alt={`${track.title} album artwork`} className="song-art" />
+      <div className="song-top">
+        <div className="song-art-frame">
+          <SafeImage src={track.artwork} alt={`${track.title} album artwork`} className="song-art" />
+        </div>
+        <div className="song-info">
+          <h2 className="display song-title">{track.title}</h2>
+          <p className="mono song-artist">{track.artist}</p>
+          {caption && <p className="song-intro">{caption}</p>}
+        </div>
       </div>
-
-      <h2 className="display song-title">{track.title}</h2>
-      <p className="mono song-artist">{track.artist}</p>
-      {caption && <p className="song-intro">{caption}</p>}
 
       {track.audioFile && (
         <audio
@@ -134,4 +137,3 @@ export default function SongCard({ track, index, activeId, onPlay }) {
       </div>
     </article>
   );
-}
