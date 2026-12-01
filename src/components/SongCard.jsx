@@ -137,3 +137,4 @@ export default function SongCard({ track, index, activeId, onPlay }) {
       </div>
     </article>
   );
+}
