@@ -610,3 +610,53 @@ button { font: inherit; }
 /* ===== Back / Continue buttons on the letter ===== */
 .letter-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: 20px; }
 .letter-actions .btn-back { margin-top: 0; }
+
+/* ===== SONGS PLAYLIST (replaces the earlier "SONGS PLAYLIST" block at the bottom of index.css) ===== */
+.songs-window { width: min(520px, 100%); }
+.song-list { display: flex; flex-direction: column; margin: 18px 0 8px; }
+
+/* every song looks like the original single-song screen, stacked one after another */
+.song-card { text-align: center; animation: cardIn 0.5s ease-out both; }
+.song-card + .song-card { margin-top: 30px; padding-top: 30px; border-top: 2px dashed var(--burgundy); }
+
+/* keeps the placeholder icon centered while an image is missing */
+.song-art-frame .img-fallback { display: grid; }
+
+@media (prefers-reduced-motion: reduce) {
+  .song-card { animation: none; }
+}
+
+/* ===== SONGS PLAYLIST (self-contained: replaces any earlier "SONGS PLAYLIST" block at the bottom of index.css) ===== */
+.songs-window { width: min(520px, 100%); }
+.song-list { display: flex; flex-direction: column; margin: 18px 0 8px; }
+
+/* every song looks like the original single-song screen, stacked one after another */
+.song-card { text-align: center; animation: cardIn 0.5s ease-out both; }
+.song-card + .song-card { margin-top: 30px; padding-top: 30px; border-top: 2px dashed var(--burgundy); }
+
+/* framed artwork */
+.song-card .song-art-frame {
+  width: min(220px, 70%); margin: 0 auto 18px; padding: 8px;
+  background: var(--maroon); border: 2px solid var(--pink); border-radius: 8px;
+  box-shadow: 5px 5px 0 var(--burgundy);
+}
+.song-card .song-art-frame .song-art { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+.song-card .song-art-frame .img-fallback { display: grid; place-items: center; }
+
+/* title, artist and intro */
+.song-card .song-title { font-size: clamp(1.25rem, 5vw, 1.6rem); margin-bottom: 4px; }
+.song-card .song-artist { margin: 0 0 18px; font-size: 0.95rem; color: var(--pink); }
+.song-card .song-intro { max-width: 36ch; margin: 0 auto 16px; color: var(--text-2); font-size: 0.95rem; line-height: 1.7; }
+
+/* the "why this song" note */
+.song-card .song-note {
+  max-width: 40ch; margin: 0 auto; padding: 14px 16px; text-align: left;
+  border: 2px dashed var(--burgundy); border-radius: 8px; background: rgba(74, 16, 37, 0.35);
+}
+.song-card .song-note .small { margin-bottom: 6px; }
+.song-card .song-why { margin: 0 0 12px; font-family: var(--sans); font-weight: 400; font-size: 1rem; line-height: 1.75; color: var(--text); }
+.song-card .song-why:last-child { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .song-card { animation: none; }
+}

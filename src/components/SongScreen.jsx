@@ -1,39 +1,34 @@
-import SafeImage from "./SafeImage";
-import AudioPlayer from "./AudioPlayer";
+import { useState } from "react";
 import BackButton from "./BackButton";
+import SongCard from "./SongCard";
 import siteConfig from "../config/siteConfig";
 
-// Reads everything from siteConfig.song.
+// A small playlist. activeId remembers which song is playing, so only one plays at a time.
 export default function SongScreen({ onBack }) {
-  const { title, artist, artwork, audioFile, beforePlaying, explanation } = siteConfig.song;
-  const paragraphs = Array.isArray(explanation) ? explanation : [explanation];
+  const { heading, intro, tracks } = siteConfig.songs;
+  const [activeId, setActiveId] = useState(null);
 
   return (
     <div className="center-screen">
-      <section className="popup song-window" aria-labelledby="song-heading">
+      <section className="popup songs-window" aria-labelledby="songs-title">
         <div className="titlebar">
           <span className="dots"><i /><i /><i /></span>
-          <span className="titlebar-text">song.exe</span>
+          <span className="titlebar-text">songs.exe</span>
         </div>
 
         <div className="popup-body">
-          <h2 id="song-heading" className="display song-heading">SONG FOR YOU</h2>
+          <h1 id="songs-title" className="display song-heading">{heading}</h1>
+          {intro && <p className="song-intro">{intro}</p>}
 
-          <div className="song-art-frame">
-            <SafeImage src={artwork} alt={`${title} album art`} className="song-art" />
-          </div>
-
-          <h3 className="display song-title">{title}</h3>
-          <p className="mono song-artist">{artist}</p>
-
-          {beforePlaying && <p className="song-intro">{beforePlaying}</p>}
-
-          <AudioPlayer src={audioFile} />
-
-          <div className="song-note">
-            <p className="mono small">&gt; why this song</p>
-            {paragraphs.map((text, i) => (
-              <p key={i} className="song-why">{text}</p>
+          <div className="song-list">
+            {tracks.map((track, i) => (
+              <SongCard
+                key={track.id}
+                track={track}
+                index={i}
+                activeId={activeId}
+                onPlay={setActiveId}
+              />
             ))}
           </div>
 

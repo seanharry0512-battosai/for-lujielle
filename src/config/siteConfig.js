@@ -65,6 +65,8 @@ const siteConfig = {
     ],
   },
 
+  // OLD single-song section. The SONGS screen does not read it any more (Statue is copied into
+  // the "songs" list below). Safe to delete later.
   song: {
     title: "Statue",
     artist: "Lil Eddie",
@@ -76,6 +78,48 @@ const siteConfig = {
     explanation: [
       "I chose this song because it reminds me of how I see you. One of the first things that comes to mind whenever I think of you is how beautiful you are. Not just because of how you look, but because there's something about you that naturally catches my attention. Sometimes, I honestly find myself admiring you without even realizing it.",
       "I guess that's one of the reasons this song makes me think of you. It captures that feeling of being amazed by someone's beauty, and that's exactly how I see you. So whenever you listen to this song, I hope you remember that someone genuinely admires you more than words can explain.",
+    ],
+  },
+
+  // ===== SONGS: the playlist shown on the SONGS screen (three songs, in this order) =====
+  // "message" can be one string, or a list of strings where each one is its own paragraph.
+  // "intro" (optional) overrides the shared "snippet" line shown above that song's player.
+  songs: {
+    heading: "SONGS",
+    intro: "", // optional line under the heading; leave empty to hide it
+    // Shown above the player of EVERY song. A song can use its own "intro" line instead.
+    snippet: "Just a little snippet of a song I wanted to dedicate to you. I hope you like it.",
+    unavailable: "This song couldn't be loaded right now.",
+    tracks: [
+      {
+        id: "statue",
+        title: "Statue",
+        artist: "Lil Eddie",
+        artwork: asset("/images/album.jpg"),
+        audioFile: asset("/audio/song.mp3"),
+        message: [
+          "I chose this song because it reminds me of how I see you. One of the first things that comes to mind whenever I think of you is how beautiful you are. Not just because of how you look, but because there's something about you that naturally catches my attention. Sometimes, I honestly find myself admiring you without even realizing it.",
+          "I guess that's one of the reasons this song makes me think of you. It captures that feeling of being amazed by someone's beauty, and that's exactly how I see you. So whenever you listen to this song, I hope you remember that someone genuinely admires you more than words can explain.",
+        ],
+      },
+      {
+        id: "stuck",
+        title: "Stuck",
+        artist: "LANY",
+        artwork: asset("/images/Stuck.jpg"),
+        audioFile: asset("/audio/Stuck.mp3"),
+        message:
+          "I chose this song because it reminds me of how easily you can stay on my mind. There's just something about you that makes me want to know you more and spend more time with you. I guess some people just leave a special kind of impression, and you're one of them. ",
+      },
+      {
+        id: "way-back-into-love",
+        title: "Way Back Into Love",
+        artist: "Hugh Grant and Haley Bennett",
+        artwork: asset("/images/Way-Back-Into-Love.jpg"),
+        audioFile: asset("/audio/Way-Back-Into-Love.mp3"),
+        message:
+          "I chose this song because, somehow, it reminds me of you. Whenever I listen to it, I find myself thinking about you and how much I've come to like you. I guess there's something about the song that captures the feeling of slowly opening yourself up to someone again and finding happiness in getting to know them. I don't know how to explain it exactly, but this song just feels a little more special because you come to mind whenever I hear it. ",
+      },
     ],
   },
 
