@@ -673,3 +673,27 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .closing-bouquet .bouquet { animation: none; }
 }
+
+/* ===== Rose rain: a surprise when the site first opens ===== */
+.rose-rain { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 9999; }
+.rose-drop {
+  position: absolute; top: 0; display: block; will-change: transform;
+  animation-name: roseFall; animation-timing-function: linear; animation-fill-mode: both;
+}
+.rose-sway {
+  display: block; width: 100%; height: 100%;
+  animation: roseSway 1.8s ease-in-out infinite alternate;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+}
+@keyframes roseFall {
+  from { transform: translate3d(0, -20vh, 0) rotate(0deg); }
+  to   { transform: translate3d(var(--drift), 120vh, 0) rotate(var(--spin)); }
+}
+@keyframes roseSway {
+  from { transform: translateX(calc(var(--sway) * -1)); }
+  to   { transform: translateX(var(--sway)); }
+}
+@media (prefers-reduced-motion: reduce) { .rose-rain { display: none; } }
+
+/* hide the file name in every window's title bar */
+.titlebar-text { display: none; }

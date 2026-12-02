@@ -7,7 +7,7 @@ import siteConfig from "../config/siteConfig";
 // The "screen" value is what App.jsx uses to decide which page to show.
 const CARDS = [
   { screen: "gallery", icon: Camera, title: "Your Little Gallery", description: "Some of my favorite pictures." },
-  { screen: "song", icon: Music, title: "SONGS", description: "Two songs that remind me of you." },
+  { screen: "song", icon: Music, title: "SONGS", description: "Three songs that remind me of you." },
   { screen: "flower", icon: Flower2, title: "A Flower for You", description: "A special flower, just for you." },
   { screen: "letter", icon: Mail, title: "A Birthday Letter", description: "A few words I wanted you to hear." },
 ];
