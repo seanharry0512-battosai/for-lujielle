@@ -697,3 +697,12 @@ button { font: inherit; }
 
 /* hide the file name in every window's title bar */
 .titlebar-text { display: none; }
+
+.welcome-photo-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
