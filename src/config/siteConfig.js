@@ -123,14 +123,18 @@ const siteConfig = {
     ],
   },
 
-  letter: {
+     letter: {
     title: "Happy Birthday, Lujielle",
     paragraphs: [
-      "Dear Lujielle,",
-      "working on it",
-    
+      "Dear Luj,",
+      "First of all, I hope you have the happiest birthday! I hope this day reminds you of how loved, appreciated, and special you are. You deserve all the good things life has to offer, and I genuinely hope that this new chapter brings you more happiness, peace, success, and beautiful experiences.",
+      "I also want to take this opportunity to tell you how happy I am that I got the chance to know you. Even though we're still getting to know each other, I'm glad that our paths crossed. I enjoy our conversations, the little things you share with me, and simply having the opportunity to know more about you. I hope we get to make more memories and share more moments together.",
+      "And just in case you need a little reminder, I still like you, Luj. I like you for who you are, and my interest in you is still genuine. I know we don't have to rush anything, and I'm more than happy to take our time and continue getting to know each other. I just want you to know that you're someone I genuinely want to know more about.",
+      "I also wish I could give you a gift in person, but honestly, I wasn't sure what you'd like since I'm still getting to know your preferences. I didn't want to just pick something without knowing if you'd actually like it. Hopefully, someday, when I know you even better, I can give you something that you'll genuinely love. For now, I hope this little website can serve as my simple birthday gift to you.",
+      "I hope you never forget how wonderful you are. Keep being yourself, keep pursuing the things that make you happy, and never stop believing in yourself. I'll always be rooting for you and wishing you the best.",
+      "Once again, happy birthday, Lujielle! I hope you enjoy every little surprise I've prepared for you. You deserve a beautiful day and so much more.",
     ],
-    closing: "Happy birthday.",
+    closing: "With all my heart,",
     signature: "Harry",
   },
 };
