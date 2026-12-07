@@ -40,7 +40,7 @@ export default function WelcomePopup({ onOpen, onBack }) {
                 <SafeImage src={welcome.picture} alt={name} />
               </button>
             </figure>
-            <p className="mono small">&gt; tap the photo to see it bigger</p>
+            
 
             <p className="mono small">&gt; a little something for you…</p>
             <h1 id="welcome-title" className="display">
